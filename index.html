@@ -579,7 +579,7 @@ $('#minKg').addEventListener('change',renderTraders);
 $('#exFile').addEventListener('change',()=>renderExplore(false));
 $('#exSheet').addEventListener('change',()=>renderExplore(false));
 ['#exLabel','#exValue','#exType'].forEach(s=>$(s).addEventListener('change',drawExplore));
-$('#fileList').addEventListener('click',e=>{const k=e.target.dataset.rm; if(!k) return; const gone=files.find(f=>f.key===k); if(gone&&gone.url){ try{ localStorage.removeItem('farm.cache.'+gone.url); }catch(e){} } files=files.filter(f=>f.key!==k); saveOdSelection(); saveLinks(); if(!files.length) loadSample(); renderAll();});
+$('#fileList').addEventListener('click',e=>{const k=e.target.dataset.rm; if(!k) return; const gone=files.find(f=>f.key===k); if(!confirm('تشيل الملف ده من اللوحة؟'+(gone&&gone.name?' ('+gone.name+')':''))) return; if(gone&&gone.url){ try{ localStorage.removeItem('farm.cache.'+gone.url); }catch(e){} } files=files.filter(f=>f.key!==k); saveOdSelection(); saveLinks(); if(!files.length) loadSample(); renderAll();});
 
 /* ---------- local files ---------- */
 $('#localFiles').addEventListener('change',async e=>{
